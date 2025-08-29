@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jewellery Shopping</title>
+  <meta name="description" content="A clean, responsive HTML/CSS project for a jewellery shopping site." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #a14161;
+      --surface: #f7f7f8;
+      --card: #ffffff;
+      --text: #0f172a; /* slate-900 */
+      --muted: #6b7280; /* gray-500 */
+      --accent: #ab7ef6; /* soft amethyst */
+      --accent-2: #0ea5e9; /* sky */
+      --ring: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent);
+      --shadow: 0 10px 30px rgba(2, 6, 23, 0.06);
+      --radius: 18px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1020;
+        --surface: #0f162d;
+        --card: #121a36;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --accent: #c4a2ff;
+        --accent-2: #38bdf8;
+        --shadow: 0 12px 30px rgba(0,0,0,0.35);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 700px at 10% -10%, color-mix(in srgb, var(--accent) 12%, transparent), transparent) no-repeat,
+                  radial-gradient(900px 500px at 110% 10%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent) no-repeat,
+                  var(--bg);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; border-radius: calc(var(--radius) - 6px); }
+
+    .container { width: min(1200px, 92vw); margin: 0 auto; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(1.2) blur(10px);
+      background: color-mix(in srgb, var(--bg) 70%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+    }
+    .nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; padding: 14px 0; }
+    .brand { font-weight: 800; letter-spacing: 0.3px; font-size: 1.25rem; display: inline-flex; align-items: center; gap: 10px; }
+    .brand .gem { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; font-weight: 800; box-shadow: var(--shadow); }
+
+    .nav-links { display: flex; gap: 20px; justify-content: center; }
+    .nav-links a { color: var(--muted); font-weight: 600; padding: 8px 10px; border-radius: 10px; }
+    .nav-links a:hover { color: var(--text); background: color-mix(in srgb, var(--text) 6%, transparent); }
+
+    .actions { display: flex; gap: 10px; justify-content: flex-end; align-items: center; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; border: 1px solid color-mix(in srgb, var(--text) 12%, transparent); padding: 10px 14px; border-radius: 999px; background: var(--card); box-shadow: var(--shadow); font-weight: 600; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; border: none; }
+    .btn:hover { transform: translateY(-1px); }
+
+    /* Mobile nav (checkbox hack) */
+    #menu-toggle { display: none; }
+    .hamburger { display: none; cursor: pointer; border: 1px solid color-mix(in srgb, var(--text) 12%, transparent); padding: 8px 12px; border-radius: 12px; }
+
+    @media (max-width: 840px) {
+      .nav { grid-template-columns: auto 1fr auto; }
+      .nav-links { display: none; position: absolute; left: 0; right: 0; top: 64px; background: var(--bg); border-bottom: 1px solid color-mix(in srgb, var(--text) 10%, transparent); padding: 14px 20px; }
+      #menu-toggle:checked ~ .nav .nav-links { display: flex; flex-direction: column; gap: 8px; }
+      .hamburger { display: inline-flex; }
+    }
+
+    /* Hero */
+    .hero { padding: 60px 0 30px; }
+    .hero .wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--muted); background: color-mix(in srgb, var(--text) 6%, transparent); padding: 8px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--text) 12%, transparent); }
+    .headline { font-size: clamp(2rem, 4vw + 1rem, 4rem); line-height: 1.1; margin: 12px 0 16px; font-weight: 800; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 1.05rem; max-width: 55ch; }
+    .cta { margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .hero-card { background: var(--card); border: 1px solid color-mix(in srgb, var(--text) 10%, transparent); box-shadow: var(--shadow); border-radius: var(--radius); padding: 18px; display: grid; gap: 16px; align-self: stretch; }
+    .hero-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .hero-tile { position: relative; overflow: hidden; border-radius: 14px; background: linear-gradient(135deg, #fef3c7, #fde68a); aspect-ratio: 4/3; }
+    .hero-tile:nth-child(2) { background: linear-gradient(135deg, #e9d5ff, #c4b5fd); }
+    .hero-tile:nth-child(3) { background: linear-gradient(135deg, #bae6fd, #7dd3fc); }
+    .hero-tile:nth-child(4) { background: linear-gradient(135deg, #fecaca, #fda4af); }
+    .hero-tile span { position: absolute; left: 12px; bottom: 12px; font-weight: 700; color: #111827; background: rgba(255,255,255,.7); padding: 6px 10px; border-radius: 999px; }
+
+    @media (max-width: 980px) {
+      .hero .wrap { grid-template-columns: 1fr; }
+    }
+
+    /* Section */
+    .section { padding: 36px 0; }
+    .section-header { display: flex; align-items: end; justify-content: space-between; margin-bottom: 16px; gap: 16px; }
+    .section h2 { font-size: clamp(1.4rem, 1.6vw + 1rem, 2rem); margin: 0; }
+    .tabs { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+    .chip { padding: 8px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--text) 12%, transparent); color: var(--muted); background: var(--card); font-weight: 600; }
+    .chip.active, .chip:hover { color: var(--text); background: color-mix(in srgb, var(--text) 6%, transparent); }
+
+    /* Products grid */
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    @media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, 1fr);} }
+    @media (max-width: 840px) { .grid { grid-template-columns: repeat(2, 1fr);} }
+    @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+
+    .card { background: var(--card); border: 1px solid color-mix(in srgb, var(--text) 12%, transparent); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: grid; }
+    .thumb { position: relative; }
+    .label { position: absolute; left: 10px; top: 10px; z-index: 2; font-size: 0.8rem; background: rgba(17,24,39,0.85); color: #fff; padding: 6px 10px; border-radius: 999px; }
+    .price-tag { position: absolute; right: 10px; top: 10px; background: rgba(255,255,255,0.85); color: #0f172a; padding: 6px 10px; border-radius: 999px; font-weight: 800; }
+    .card-body { padding: 14px; display: grid; gap: 8px; }
+    .title { font-weight: 700; }
+    .price { font-weight: 800; letter-spacing: 0.3px; }
+    .meta { color: var(--muted); font-size: 0.92rem; }
+
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .actions-row { margin-top: 8px; }
+    .btn-like { border: none; background: color-mix(in srgb, var(--text) 6%, transparent); padding: 8px 12px; border-radius: 12px; cursor: pointer; }
+
+    /* Promo banner */
+    .promo { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); display: grid; grid-template-columns: 2.2fr 1fr; gap: 18px; align-items: center; border: 1px solid color-mix(in srgb, #fff 20%, transparent); }
+    .promo h3 { margin: 0 0 6px; font-size: clamp(1.2rem, 1.2vw + 1rem, 1.8rem); }
+    .promo p { margin: 0; opacity: 0.9; }
+    .promo .badge { background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.35); }
+    @media (max-width: 840px) { .promo { grid-template-columns: 1fr; } }
+
+    /* Newsletter */
+    .newsletter { background: var(--surface); border: 1px solid color-mix(in srgb, var(--text) 10%, transparent); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; display: grid; gap: 12px; }
+    .newsletter form { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+    .input { border: 1px solid color-mix(in srgb, var(--text) 12%, transparent); background: var(--bg); border-radius: 14px; padding: 12px 14px; font: inherit; color: inherit; }
+    .input:focus { outline: none; box-shadow: var(--ring); border-color: color-mix(in srgb, var(--accent) 40%, var(--text)); }
+
+    /* Footer */
+    footer { padding: 30px 0 60px; color: var(--muted); }
+    .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 20px; }
+    .footer-grid h4 { margin: 0 0 8px; color: var(--text); }
+    .social { display: flex; gap: 10px; }
+    .social a { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 10px; background: color-mix(in srgb, var(--text) 6%, transparent); border: 1px solid color-mix(in srgb, var(--text) 12%, transparent); }
+    @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .footer-grid { grid-template-columns: 1fr; } }
+
+    /* Visually hidden for icons */
+    .vh { position: absolute; clip: rect(0 0 0 0); clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; white-space: nowrap; }
+
+    .hero {
+  background: url("assets/hero.jpg") no-repeat center/cover;
+  color: white;
+  padding: 3rem 2rem;
+}
+ 
+  .product-card {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);  /* soft shadow */
+    border-radius: 12px;                     /* rounded corners */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    padding: 15px;
+    background: #0f172a;
+  }
+
+  .product-card:hover {
+    transform: translateY(-5px);             /* slight lift effect */
+    box-shadow: 0 8px 16px rgba(0,0,0,0.25); /* stronger shadow on hover */
+  }
+ 
+ /*.product-card {
+    box-shadow: 0 4px 10px rgba(212, 175, 55, 0.4);  /* soft gold shadow 
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    padding: 15px;
+    background: #fff;
+  }*/
+
+  .product-card:hover {
+    transform: translateY(-6px) scale(1.02);         /* lift + slight zoom */
+    box-shadow: 0 8px 20px rgba(193, 164, 72, 0.7);  /* stronger gold glow */
+  }
+.hero-card .hero-img {
+  width: 50%;
+  height: 50px;       /* small enough so text still fits */
+  object-fit: cover;   /* keeps images neat without stretching */
+  border-radius: 6px;  /* matches the card’s style */
+  margin-bottom: 8px;  /* small gap before text */
+}
+
+
+</style>
+
+</head>
+<body>
+  <input type="checkbox" id="menu-toggle" />
+  <header>
+    <div class="container nav">
+      <a href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVWIt_QdsDIagI58V_cULs9CuZdFdGe0xFAg&s" class="brand" aria-label="home">
+        Shri Jotirling Jewellers
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <!--<a href="#new">New Arrivals</a>
+        <a href="#rings">Rings</a>
+        <a href="#necklaces">Necklaces</a>
+        <a href="#bracelets">Bracelets</a>
+        <a href="#about">About</a>
+      -->
+  <ul>
+      <a href="index.html">Home  </a>
+      <a href="rings.html">Rings  </a>
+      <a href="login.html">Login  </a>
+      <a href="signup.html">Sign Up  </a>
+      <a href="bout_us.html"> About Us</a>
+  </ul>
+      </nav>
+
+      <div class="actions">
+        <label class="hamburger" for="menu-toggle" aria-label="Toggle menu">☰</label>
+        <a class="btn" href="#search" aria-label="Search">🔎 <span class="hide-sm">Search</span></a>
+        <a class="btn" href="#favorites" aria-label="Favorites">♡ <span class="hide-sm">Wishlist</span></a>
+        <a class="btn btn-primary" href="#cart" aria-label="Cart">🛍 <span class="hide-sm">Cart</span></a>
+      </div>
+    </div>
+  </header>
+  <!-- Price Control Container 
+<section class="section" id="price-control">
+  <div class="container">
+    <div class="section-header">
+      <h2>Adjust Prices</h2>
+    </div>
+    <label for="price-factor">Price Multiplier</label>
+    <input type="number" id="price-factor" value="1" step="0.1" min="0.1">
+  </div>
+</section>-->
+
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container wrap">
+        <div>
+          <span class="badge">Handcrafted • Ethically Sourced • Hypoallergenic</span>
+          <h1 class="headline">Shine brighter with pieces that feel like you.</h1>
+          <p class="sub">Explore artisan rings, necklaces, and bracelets designed for daily wear. Minimal, modern, and made to last.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#new">Shop New Arrivals →</a>
+            <a class="btn" href="#about">Learn More</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-grid">
+            <div class="hero-tile" ><span>Rings</span></div>
+            <div class="hero-tile"><span>Necklaces</span></div>
+            <div class="hero-tile"><span>Bracelets</span></div>
+            <div class="hero-tile"><span>Earrings</span></div>
+          </div>
+          <p class="meta">Free worldwide shipping over $75 · 30-day returns · Secure checkout</p>
+        </div>
+      </div>
+    </section> 
+    <!--
+    <div class="hero-card">
+  <img src="assets/ring-hero.jpg" alt="Elegant Rings" class="hero-img">
+  <h2>Elegant Rings</h2>
+  <p>Discover timeless beauty crafted with care.</p>
+  <a href="index.html#rings" class="btn">Shop Now</a>
+</div>
+
+
+<div class="hero-card">
+  <img src="assets/necklace-hero.jpg" alt="Luxury Necklaces" class="hero-img">
+  <h2>Luxury Necklaces</h2>
+  <p>Shine bright with our signature designs.</p>
+  <a href="index.html#necklaces" class="btn">Shop Now</a>
+</div>
+
+<div class="hero-card">
+  <img src="assets/bracelet-hero.jpg" alt="Charming Bracelets" class="hero-img">
+  <h2>Charming Bracelets</h2>
+  <p>Perfect companions for every occasion.</p>
+  <a href="index.html#bracelets" class="btn">Shop Now</a>
+</div>
+-->
+
+
+    <!-- PROMO BANNER -->
+    <section class="section">
+      <div class="container">
+        <div class="promo">
+          <div>
+            <span class="badge">Limited Time</span>
+            <h3>Summer Sparkle Sale — up to 30% off select styles</h3>
+            <p>Members get early access and an extra 10% at checkout.</p>
+          </div>
+          <div style="text-align:right">
+            <a class="btn btn-primary" href="#sale">Shop the Sale</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW ARRIVALS -->
+    <section class="section" id="new">
+      <div class="container">
+        <div class="section-header">
+          <h2>New Arrivals</h2>
+          <div class="tabs" role="tablist" aria-label="Categories">
+            <a class="chip active" href="#rings" role="tab">All</a>
+            <a class="chip" href="#rings" role="tab" href="index.html#rings">Rings</a>
+
+            <a class="chip" href="#necklaces" role="tab">Necklaces</a>
+            <a class="chip" href="#bracelets" role="tab">Bracelets</a>
+            <a class="chip" href="#earrings" role="tab">Earrings</a>
+          </div>
+        </div>
+        <div class="grid">
+  
+
+          <!--  product Card 1 
+            <div class="thumb">
+  <img src="assets/image/logo.jpg" alt="Gold Ring">
+  <h3>Gold Ring</h3>
+  <p class="price" data-price="199">$199</p>
+  <button>Add to Cart</button>
+</div>-->
+           
+          <!-- Card 1 -->
+          <article class="product-card">
+            <div class="thumb">
+              <span class="label">NEW</span>
+              <span class="price-tag">Rs.20,000</span>
+              <img src="https://www.orra.co.in/media/catalog/product/o/r/org23l44.jpg" height="300" Gold ring with minimal design on velvet />
+            </div>
+            <div class="card-body">
+              <div class="row"><span class="title">Diamond Rings</span><button class="btn-like" aria-label="Add to wishlist">♡</button></div>
+              <div class="row"><span class="meta">18k gold-plated • Nickel-free</span><span data="price">Rs.20,000</span></div>
+              <div class="actions-row row"><a class="btn" href="#">Add to Cart</a><a class="btn" href="#">Details</a></div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="product-card">
+            <div class="thumb">
+              <span class="label">-20%</span>
+              <span class="price-tag">Rs.29,900</span>
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaS3lKap1gcDu7dZvGJ6JmwxhU-Mpe2raQjA&s" height="300" alt="Silver necklace with delicate pendant on marble" />
+            </div>
+            <div class="card-body">
+              <div class="row"><span class="title">Earrings</span><button class="btn-like" aria-label="Add to wishlist">♡</button></div>
+              <div class="row"><span class="meta">Stunning & Beautiful  </span><span class="price">Rs.29,900</span></div>
+              <div class="actions-row row"><a class="btn" href="#">Add to Cart</a><a class="btn" href="#">Details</a></div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="product-card">
+            <div class="thumb">
+              <span class="label">NEW</span>
+              <span class="price-tag">$72</span>
+              <img src="https://static.malabargoldanddiamonds.com/media/catalog/product/cache/5/image/9df78eab33525d08d6e5fb8d27136e95/N/S/NSMGNFSH919NK2_5.jpg" height="350" alt="Pearl earrings on soft fabric" />
+            </div>
+            <div class="card-body">
+              <div class="row"><span class="title" >Necklaces</span><button class="btn-like" aria-label="Add to wishlist">♡</button></div>
+              <div class="row"><span class="meta">Freshwater pearls</span><span class="price">Rs.30,000</span></div>
+              <div class="actions-row row"><a class="btn" href="#">Add to Cart</a><a class="btn" href="#">Details</a></div>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="product-card">
+            <div class="thumb">
+              <span class="label">BEST</span>
+              <span class="price-tag">$98</span>
+              <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?q=80&w=900&auto=format&fit=crop" alt="Minimal bracelet on textured background" />
+            </div>
+            <div class="card-body">
+              <div class="row"><span class="title">Halo Bracelet</span><button class="btn-like" aria-label="Add to wishlist">♡</button></div>
+              <div class="row"><span class="meta">14k gold-filled • Adjustable</span><span class="price">$98</span></div>
+              <div class="actions-row row"><a class="btn" href="#">Add to Cart</a><a class="btn" href="#">Details</a></div>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="product-card">
+            <div class="thumb">
+              <span class="label">NEW</span>
+              <span class="price-tag">Rs.50,000</span>
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfiq4jQnPIexpFvEPML2Rdxb08oaJYXcIPbw&s" height="300" alt="Stack of gold rings on muted background" />
+            </div>
+            <div class="card-body">
+              <div class="row"><span class="title">Diamond Pentent </span><button class="btn-like" aria-label="Add to wishlist">♡</button></div>
+              <div class="row"><span class="meta">Set of 3 • 18k tone</span><span class="price">Rs.50,000</span></div>
+              <div class="actions-row row"><a class="btn" href="#">Add to Cart</a><a class="btn" href="#">Details</a></div>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="product-card">
+            <div class="thumb">
+              <span class="label">LOW STOCK</span>
+              <span class="price-tag">$120</span>
+              <img src="data:image/jpeg;base64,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" height="300" alt="Gold chain necklace on linen" />
+            </div>
+            <div class="card-body">
+              <div class="row"><span class="title">Nova Chain</span><button class="btn-like" aria-label="Add to wishlist">♡</button></div>
+              <div class="row"><span class="meta">14k vermeil • 50cm</span><span class="price">$120</span></div>
+              <div class="actions-row row"><a class="btn" href="#">Add to Cart</a><a class="btn" href="#">Details</a></div>
+            </div>
+          </article>
+
+          <!-- Card 7 -->
+          <article class="product-card">
+            <div class="thumb">
+              <span class="label">GIFT</span>
+              <span class="price-tag">Rs.2,00</span>
+              <img src="https://unniyarcha.com/cdn/shop/files/2C8A4491.jpg?v=1745304129" height="380" alt="Delicate anklet with charm" />
+            </div>
+            <div class="card-body">
+              <div class="row"><span class="title">Breeze Anklet</span><button class="btn-like" aria-label="Add to wishlist">♡</button></div>
+              <div class="row"><span class="meta">Gold-filled • 24cm</span><span class="price">$58</span></div>
+              <div class="actions-row row"><a class="btn" href="#">Add to Cart</a><a class="btn" href="#">Details</a></div>
+            </div>
+          </article>
+
+          <!-- Card 8 -->
+          <article class="product-card">
+            <div class="thumb">
+              <span class="label">BACK</span>
+              <span class="price-tag">$140</span>
+              <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=900&auto=format&fit=crop" alt="Statement earrings with geometric shapes" />
+            </div>
+            <div class="card-body">
+              <div class="row"><span class="title">Arc Drop Earrings</span><button class="btn-like" aria-label="Add to wishlist">♡</button></div>
+              <div class="row"><span class="meta">Gold vermeil • Lightweight</span><span class="price">$140</span></div>
+              <div class="actions-row row"><a class="btn" href="#">Add to Cart</a><a class="btn" href="#">Details</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / VALUES -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <h2>Our Promise</h2>
+        </div>
+        <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
+          <div class="product-card">
+            <h3>Ethical Sourcing</h3>
+            <p class="meta">We partner with trusted suppliers and use recycled metals wherever possible.</p>
+          </div>
+          <div class="product-card">
+            <h3>Hypoallergenic</h3>
+            <p class="meta">Skin-friendly finishes so you can wear your favorites all day, every day.</p>
+          </div>
+          <div class="product-card">
+            <h3>Made to Last</h3>
+            <p class="meta">Durable plating and meticulous craftsmanship. If it breaks, we’ll fix it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="section">
+      <div class="container">
+        <div class="newsletter">
+          <h3>Join the list for early access</h3>
+          <p class="meta">Sign up and get 10% off your first order. We email only the good stuff.</p>
+          <form action="#" method="post">
+            <label class="vh" for="email">Email</label>
+            <input class="input" type="email" id="email" name="email" placeholder="you@example.com" required />
+            <button class="btn btn-primary" type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="brand"><span class="gem" aria-hidden="false"></span> Shri Jotirling Jewellers.</div>
+        <p class="meta">Minimal, modern jewellery designed for everyday glow.</p>
+        <div class="social">
+          <a href="#" aria-label="Instagram">📷<span class="vh">Instagram</span></a>
+          <a href="#" aria-label="TikTok">🎵<span class="vh">TikTok</span></a>
+          <a href="#" aria-label="Pinterest">📌<span class="vh">Pinterest</span></a>
+        </div>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul class="meta" style="list-style:none; padding:0; margin:0; display:grid; gap:6px;">
+          <li><a href="#rings">Rings</a></li>
+          <li><a href="#necklaces">Necklaces</a></li>
+          <li><a href="#bracelets">Bracelets</a></li>
+          <li><a href="#earrings">Earrings</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul class="meta" style="list-style:none; padding:0; margin:0; display:grid; gap:6px;">
+          <li><a href="#shipping">Shipping</a></li>
+          <li><a href="#returns">Returns</a></li>
+          <li><a href="#care">Jewellery Care</a></li>
+          <li><a href="#contact">Contact:7775912077</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul class="meta" style="list-style:none; padding:0; margin:0; display:grid; gap:6px;">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#values">Our Values</a></li>
+          <li><a href="#press">Press</a></li>
+          <li><a href="#careers">Careers</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container" style="margin-top:16px; font-size: 0.9rem; color: var(--muted);">
+      © <span id="year">2025</span>  Shri Jotirling Jewellers Jewellery Shopping. All rights reserved.<br> @ Dadaso Katkar.
+    </div>
+    <div class="container" style="margin-top:16px; font-size: 0.9rem; color: var(--muted);">
+      © <span id="Address"> Address: A/P Kukudwad ,Tal- Man, Dist- Satara.</span>  
+
+    </div>
+  </footer>
+  
+</body>
+</html>
